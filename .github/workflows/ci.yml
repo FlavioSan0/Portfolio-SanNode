@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     env:
-      NEXT_PUBLIC_SITE_URL: https://san-node.vercel.app
+      NEXT_PUBLIC_SITE_URL: https://sannode.com.br
 
     steps:
       - name: Checkout
