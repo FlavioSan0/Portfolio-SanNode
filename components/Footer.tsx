@@ -1,6 +1,9 @@
 import { ArrowUpRight } from "lucide-react";
 
+import Link from "next/link";
+
 import { contact } from "@/data/contact";
+import { landingPages } from "@/data/landing-pages";
 
 const links = [
   ["Instagram", contact.instagram],
@@ -21,6 +24,18 @@ export default function Footer() {
           <p className="mt-5 text-xs text-[#667B98]">© 2026 — San_Node. Desenvolvimento por {contact.name}.</p>
         </div>
 
+        <div className="grid gap-6 md:justify-items-end">
+        <nav className="flex flex-wrap gap-x-5 gap-y-1 md:justify-end" aria-label="Serviços">
+          {landingPages.map((page) => (
+            <Link
+              key={page.slug}
+              href={`/servicos/${page.slug}`}
+              className="inline-flex min-h-11 items-center text-sm font-semibold text-[#A8B6CC] transition hover:text-[#3FE3FF]"
+            >
+              {page.serviceName}
+            </Link>
+          ))}
+        </nav>
         <nav className="flex flex-wrap gap-x-5 gap-y-3" aria-label="Links externos">
           {links.map(([label, href]) => (
             <a
@@ -35,6 +50,7 @@ export default function Footer() {
             </a>
           ))}
         </nav>
+        </div>
       </div>
     </footer>
   );

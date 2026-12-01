@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 
+import { landingPages } from "@/data/landing-pages";
 import { currentCases } from "@/data/current-cases";
 import { projectCases } from "@/data/project-cases";
 import { productCases } from "@/data/product-cases";
@@ -26,6 +27,13 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.7,
   }));
 
+  const services: MetadataRoute.Sitemap = landingPages.map((page) => ({
+    url: `${siteUrl}/servicos/${page.slug}`,
+    lastModified: new Date(),
+    changeFrequency: "monthly",
+    priority: 0.9,
+  }));
+
   return [
     {
       url: siteUrl,
@@ -33,6 +41,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "weekly",
       priority: 1,
     },
+    ...services,
     ...projects,
   ];
 }
