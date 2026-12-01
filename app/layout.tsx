@@ -6,7 +6,6 @@ import { Analytics } from "@vercel/analytics/next";
 import AnimatedSiteBackground from "@/components/AnimatedSiteBackground";
 import JsonLd from "@/components/JsonLd";
 import SanNodeIntro from "@/components/SanNodeIntro";
-import { contact } from "@/data/contact";
 import { siteConfig, siteUrl } from "@/data/site";
 import { siteJsonLd } from "@/lib/seo";
 import "./globals.css";

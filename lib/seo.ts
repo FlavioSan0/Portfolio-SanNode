@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 
 import { contact } from "@/data/contact";
+import type { FaqItem } from "@/data/faq";
+import type { LandingPage } from "@/data/landing-pages";
 import { offers } from "@/data/home";
 import type { ProjectCase } from "@/data/project-cases";
 import { siteConfig, siteUrl } from "@/data/site";
@@ -113,6 +115,70 @@ export function caseJsonLd(project: ProjectCase) {
         creator: { "@id": organizationId },
         keywords: project.tags.join(", "),
       },
+    ],
+  };
+}
+
+/** Metadados de uma página de serviço (uma busca = uma página). */
+export function landingMetadata(page: LandingPage): Metadata {
+  const path = `/servicos/${page.slug}`;
+
+  return {
+    title: { absolute: `${page.title} | San_Node` },
+    description: page.description,
+    alternates: { canonical: path },
+    openGraph: {
+      title: page.title,
+      description: page.description,
+      url: `${siteUrl}${path}`,
+      siteName: siteConfig.name,
+      type: "website",
+      locale: siteConfig.locale,
+    },
+    twitter: { card: "summary_large_image", title: page.title, description: page.description },
+  };
+}
+
+/** FAQPage para perguntas e respostas visíveis na página. */
+export function faqJsonLd(items: FaqItem[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    mainEntity: items.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
+}
+
+/** Service + BreadcrumbList + FAQPage de uma página de serviço. */
+export function landingJsonLd(page: LandingPage) {
+  const url = `${siteUrl}/servicos/${page.slug}`;
+
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${url}#service`,
+        name: page.serviceName,
+        description: page.description,
+        url,
+        provider: { "@id": organizationId },
+        areaServed: [
+          { "@type": "City", name: "Natal" },
+          { "@type": "Country", name: "Brasil" },
+        ],
+      },
+      {
+        "@type": "BreadcrumbList",
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Início", item: siteUrl },
+          { "@type": "ListItem", position: 2, name: page.serviceName, item: url },
+        ],
+      },
+      { "@type": "FAQPage", mainEntity: faqJsonLd(page.faq).mainEntity },
     ],
   };
 }

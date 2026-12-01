@@ -1,7 +1,9 @@
+import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
 import { whatsappLink } from "@/data/contact";
 import { offers } from "@/data/home";
+import { landingPages } from "@/data/landing-pages";
 
 export default function WorkFronts() {
   return (
@@ -21,15 +23,25 @@ export default function WorkFronts() {
               <h3 className="mt-4 text-2xl font-extrabold text-[#0A1020]">{offer.title}</h3>
               <p className="mt-3 text-base leading-7 text-[#3D4F6B]">{offer.description}</p>
               <p className="mt-5 text-sm text-[#6A7D99]">Ex.: {offer.example}</p>
-              <a
-                href={whatsappLink(offer.message)}
-                target="_blank"
-                rel="noreferrer"
-                className="mt-auto inline-flex min-h-11 items-center pt-6 text-sm font-bold text-[#0A6FD6] transition hover:text-[#0A1020]"
-              >
-                Quero isso
-                <ArrowUpRight className="ml-1.5 h-4 w-4" />
-              </a>
+              <div className="mt-auto flex flex-wrap items-center gap-x-5 pt-6">
+                <a
+                  href={whatsappLink(offer.message)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-11 items-center text-sm font-bold text-[#0A6FD6] transition hover:text-[#0A1020]"
+                >
+                  Quero isso
+                  <ArrowUpRight className="ml-1.5 h-4 w-4" />
+                </a>
+                {landingPages[index] ? (
+                  <Link
+                    href={`/servicos/${landingPages[index].slug}`}
+                    className="inline-flex min-h-11 items-center text-sm font-semibold text-[#3D4F6B] transition hover:text-[#0A1020]"
+                  >
+                    Saiba mais
+                  </Link>
+                ) : null}
+              </div>
             </article>
           ))}
         </div>
