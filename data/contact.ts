@@ -9,8 +9,8 @@ export const contact = {
   name: "Flávio Oliveira",
   phoneDisplay: "(84) 98847-9869",
   phoneHref: "tel:+5584988479869",
-  email: "lucas0202fla@gmail.com",
-  emailHref: "mailto:lucas0202fla@gmail.com",
+  email: "suporte@sannode.com.br",
+  emailHref: "mailto:suporte@sannode.com.br",
   whatsapp: `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(
     whatsappMessage,
   )}`,
