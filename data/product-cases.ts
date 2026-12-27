@@ -147,4 +147,93 @@ export const agendaNodeCase: ProjectCase = {
   },
 };
 
-export const productCases = [oficinaNodeCase, agendaNodeCase] as const;
+export const vitrineNodeCase: ProjectCase = {
+  "slug": "vitrinenode",
+  "title": "VitrineNode",
+  "eyebrow": "Loja online com pedido pelo WhatsApp",
+  "status": "MVP funcional",
+  "category": "Sistema",
+  "summary": "Vitrine de produtos para pequenos negócios: o cliente monta o carrinho e o pedido chega pronto no WhatsApp da loja.",
+  "coverImage": "/projetos/vitrinenode/home.jpg",
+  "coverWidth": 1440,
+  "coverHeight": 900,
+  "liveUrl": "https://vitrinenode.vercel.app",
+  "liveLabel": "Conhecer VitrineNode",
+  "tags": [
+    "Vitrine",
+    "WhatsApp",
+    "Pedidos",
+    "Multiloja"
+  ],
+  "overview": "Cada lojista cria a sua loja, ganha um endereço próprio de vitrine e um painel para cuidar dos produtos e dos pedidos.",
+  "challenge": "Quem vende pelo WhatsApp costuma responder preço e foto um por um e montar o pedido à mão na conversa.",
+  "solution": "Uma vitrine com fotos, categorias, promoção e carrinho. O pedido chega organizado no WhatsApp e fica salvo no painel. O pagamento é combinado direto com o cliente.",
+  "highlights": [
+    "Produtos com até 4 fotos, categorias, promoção e marcação de esgotado.",
+    "Pedidos salvos no painel, com acompanhamento de status.",
+    "Horário de funcionamento, taxa de entrega e pedido mínimo.",
+    "Link com prévia no WhatsApp e QR Code da loja."
+  ],
+  "result": "Produto publicado e pronto para receber as primeiras lojas.",
+  "results": [
+    "Pedido chega montado, com itens e total.",
+    "Cada loja enxerga apenas os próprios dados."
+  ],
+  "stack": [
+    "Next.js",
+    "TypeScript",
+    "Prisma",
+    "PostgreSQL",
+    "Neon"
+  ],
+  "seo": {
+    "title": "VitrineNode | Loja online com pedido pelo WhatsApp",
+    "description": "Vitrine de produtos da San_Node com carrinho e pedido direto no WhatsApp da loja."
+  }
+};
+
+export const repNodeCase: ProjectCase = {
+  "slug": "repnode",
+  "title": "RepNode",
+  "eyebrow": "CRM para representantes comerciais",
+  "status": "Em desenvolvimento",
+  "category": "Sistema",
+  "summary": "Carteira de clientes, pedidos e comissões para quem representa várias indústrias.",
+  "coverImage": "/projetos/repnode/home.jpg",
+  "coverWidth": 1440,
+  "coverHeight": 900,
+  "tags": [
+    "Representação comercial",
+    "CRM",
+    "Pedidos",
+    "Comissões"
+  ],
+  "overview": "O RepNode reúne em um só lugar a rotina do representante que vende para várias representadas, pelo computador ou pelo celular.",
+  "challenge": "Clientes, visitas, pedidos e comissões de cada representada acabam espalhados em planilhas e conversas.",
+  "solution": "Um sistema web instalável no celular para organizar a carteira, montar pedidos e acompanhar quanto há a receber de cada representada.",
+  "highlights": [
+    "Clientes, contatos e visitas em um só lugar.",
+    "Pedido montado pelo celular.",
+    "Comissões por representada.",
+    "Acesso por convite e verificação em duas etapas."
+  ],
+  "result": "Sistema web publicado, em evolução.",
+  "results": [
+    "Carteira, pedidos e comissões conectados.",
+    "Dados separados por conta."
+  ],
+  "stack": [
+    "Next.js",
+    "React",
+    "TypeScript",
+    "Prisma",
+    "PostgreSQL",
+    "Neon"
+  ],
+  "seo": {
+    "title": "RepNode | CRM para representantes comerciais",
+    "description": "CRM da San_Node para representantes: carteira, pedidos e comissões."
+  }
+};
+
+export const productCases = [oficinaNodeCase, agendaNodeCase, vitrineNodeCase, repNodeCase] as const;

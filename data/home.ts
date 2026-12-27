@@ -75,6 +75,25 @@ export const products = [
     caseHref: "/projetos/agendanode",
     demoHref: "https://agendanode-gamma.vercel.app",
   },
+  {
+    name: "VitrineNode",
+    forWho: "Lojas e delivery que vendem pelo WhatsApp",
+    pain: "Foto e preço enviados um por um e pedido montado à mão na conversa.",
+    features: ["Vitrine com carrinho", "Pedido no WhatsApp", "Painel de pedidos"],
+    status: "Pronto para demonstração",
+    image: "/projetos/vitrinenode/home.jpg",
+    caseHref: "/projetos/vitrinenode",
+    demoHref: "https://vitrinenode.vercel.app",
+  },
+  {
+    name: "RepNode",
+    forWho: "Representantes comerciais",
+    pain: "Clientes, pedidos e comissões de várias representadas espalhados em planilhas.",
+    features: ["Carteira de clientes", "Pedido pelo celular", "Comissões"],
+    status: "Em evolução",
+    image: "/projetos/repnode/home.jpg",
+    caseHref: "/projetos/repnode",
+  },
 ] as const;
 
 export type FeaturedCase = {
